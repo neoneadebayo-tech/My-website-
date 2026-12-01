@@ -300,10 +300,6 @@
   .cat-more{justify-content:center;margin-top:2.25rem}
   @media (min-width:40rem){ .cat-grid{grid-template-columns:repeat(3,1fr)} }
 
-  .feed-box{width:min(100% - 2.5rem,46rem);margin:2rem auto 0;min-height:8rem}
-  .feed-box iframe{display:block;width:100%;border:0}
-  .feed-follow{margin-top:2rem}
-
 </style>
 </head>
 <body class="home">
@@ -695,19 +691,6 @@
     </div>
   </section>
 
-  <section class="feed" id="feed" aria-labelledby="feedTitle">
-    <div class="wrap">
-      <h2 class="h2" id="feedTitle">what's yellw up to?</h2>
-      <p class="lede">The latest from Instagram.</p>
-    </div>
-    <div class="feed-box">
-      <iframe id="lwFrame" class="lightwidget-widget" data-src="https://lightwidget.com/widgets/759a5854b59954aa876720e7bea26726.html" title="Yellw's latest Instagram posts" scrolling="no" allowtransparency="true" style="width:100%;border:0;overflow:hidden;"></iframe>
-    </div>
-    <div class="wrap">
-      <p class="center feed-follow"><a class="btn ghost" href="https://www.instagram.com/yellwrld" target="_blank" rel="noopener">Follow @yellwrld</a></p>
-    </div>
-  </section>
-
   <section class="watch" id="watch" aria-labelledby="watchTitle">
     <div class="wrap">
       <h2 class="h2" id="watchTitle">watch.</h2>
@@ -1007,20 +990,6 @@
     };
     if (document.readyState === 'complete') { afterIntro(loadYt); }
     else { window.addEventListener('load', function () { afterIntro(loadYt); }); }
-  }
-
-  
-  var lwFrame = document.getElementById('lwFrame');
-  if (lwFrame && lwFrame.getAttribute('data-src')) {
-    var loadFeed = function () {
-      if (lwFrame.getAttribute('src')) return;
-      lwFrame.setAttribute('src', lwFrame.getAttribute('data-src'));
-      var lwTag = document.createElement('script');
-      lwTag.src = 'https://cdn.lightwidget.com/widgets/lightwidget.js';
-      document.body.appendChild(lwTag);
-    };
-    var kickFeed = function () { afterIntro(function () { setTimeout(loadFeed, 1500); }); };
-    if (document.readyState === 'complete') { kickFeed(); } else { window.addEventListener('load', kickFeed); }
   }
 
   
