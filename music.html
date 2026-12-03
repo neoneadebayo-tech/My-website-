@@ -300,6 +300,14 @@
   .cat-more{justify-content:center;margin-top:2.25rem}
   @media (min-width:40rem){ .cat-grid{grid-template-columns:repeat(3,1fr)} }
 
+  .feed-follow{margin-top:2rem}
+
+  .ig-rail{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 1.25rem 1rem;margin-top:2rem;scrollbar-width:thin;scrollbar-color:#FFF8C4 transparent}
+  .ig-rail:empty{display:none}
+  .ig-card{flex:0 0 min(86vw,400px);scroll-snap-align:center}
+  .ig-card .instagram-media{margin:0}
+  @media (min-width:56rem){ .ig-rail{padding-inline:max(1.25rem,calc((100vw - 64rem) / 2))} }
+
 </style>
 </head>
 <body>
@@ -340,7 +348,7 @@
           <div><span data-u="m">0</span><small>minutes</small></div>
           <div><span data-u="s">0</span><small>seconds</small></div>
         </div>
-          <a class="btn block" href="index.html#fanmily">Get the drop first</a>
+          <a class="btn block" href="https://linktr.ee/warmyellws" target="_blank" rel="noopener">Get the drop first</a>
         </div>
         <div class="post" hidden><p class="listen"><a class="btn ghost" href="https://open.spotify.com/artist/2adBk0BWmpXWRkXiIzpIKn" target="_blank" rel="noopener">Spotify</a><a class="btn ghost" data-ep-apple href="https://music.apple.com/ng/artist/yellw/1486935218" target="_blank" rel="noopener">Apple Music</a></p></div>
       </div>
@@ -700,6 +708,53 @@
     };
     if (document.readyState === 'complete') { afterIntro(loadYt); }
     else { window.addEventListener('load', function () { afterIntro(loadYt); }); }
+  }
+
+  
+  var igRail = document.getElementById('igRail');
+  if (igRail) {
+    var loadPosts = function () {
+      var list = window.YELLW_POSTS || [];
+      var okUrl = /^https:\/\/www\.instagram\.com\/(p|reel|tv)\/[A-Za-z0-9_-]+\/?$/;
+      var built = 0;
+      list.forEach(function (raw) {
+        var url = String(raw).split('?')[0].split('#')[0];
+        if (url.charAt(url.length - 1) !== '/') url += '/';
+        if (!okUrl.test(url)) return;
+        var card = document.createElement('div');
+        card.className = 'ig-card';
+        var bq = document.createElement('blockquote');
+        bq.className = 'instagram-media';
+        bq.setAttribute('data-instgrm-permalink', url);
+        bq.setAttribute('data-instgrm-version', '14');
+        bq.style.cssText = 'background:#fff;border:0;margin:0;padding:0;width:100%;min-width:300px;max-width:540px';
+        var link = document.createElement('a');
+        link.href = url; link.target = '_blank'; link.rel = 'noopener';
+        link.textContent = 'View this post on Instagram';
+        bq.appendChild(link);
+        card.appendChild(bq);
+        igRail.appendChild(card);
+        built++;
+      });
+      if (!built) return;
+      var tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.instagram.com/embed.js';
+      tag.onload = function () { if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process(); };
+      document.body.appendChild(tag);
+    };
+    var kickPosts = function () {
+      afterIntro(function () {
+        var section = document.getElementById('feed');
+        if ('IntersectionObserver' in window && section) {
+          var ob = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) { ob.disconnect(); loadPosts(); }
+          }, { rootMargin: '800px 0px' });
+          ob.observe(section);
+        } else { setTimeout(loadPosts, 2000); }
+      });
+    };
+    if (document.readyState === 'complete') { kickPosts(); } else { window.addEventListener('load', kickPosts); }
   }
 
   
